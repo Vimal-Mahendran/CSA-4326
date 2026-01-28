@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>College Result Portal</title>
+  </head>
+  <body>
+    <h1>College Result Portal</h1>
+    <input type="number" id="regno" placeholder="Register Number" />
+    <button onclick="showresult()">Show Result</button>
+    <p id="result"></p>
+
+    <script>
+      function showresult() {
+        const student = `[
+          { "regno": 101, "name": "Alice", "marks": 85 },
+          { "regno": 102, "name": "Bob", "marks": 90 },
+          { "regno": 103, "name": "Charlie", "marks": 78 },
+          { "regno": 104, "name": "David", "marks": 92 },
+          { "regno": 105, "name": "Eve", "marks": 88 }
+        ]`;
+
+        const data = JSON.parse(student);
+        const regno = document.getElementById("regno").value;
+        const studentrecord = data.find(s => s.regno == regno);
+
+        if (studentrecord) {
+          document.getElementById("result").innerHTML =
+            "Register Number: " +
+            studentrecord.regno +
+            "<br>" +
+            "Name: " +
+            studentrecord.name +
+            "<br>" +
+            "Marks: " +
+            studentrecord.marks;
+        }
+      }
+    </script>
+  </body>
+</html>
